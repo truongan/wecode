@@ -68,6 +68,7 @@ document.addEventListener("DOMContentLoaded", function () {
 			closeOnSelect: false,
 			keepOrder: true,
 			hideSelected: true,
+			keepSearch: true,
 		},
 	});
 
