@@ -360,6 +360,9 @@
 		document.addEventListener("DOMContentLoaded", function () {
 			var search_select = new SlimSelect({
 				select: ".search-by-tags",
+				settings: {
+					closeOnSelect : false,
+				}
 			});
 			var search_owner = new SlimSelect({
 				select: ".search-by-authors",
