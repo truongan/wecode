@@ -26,8 +26,8 @@ copy("bootstrap-icons/font/bootstrap-icons.min.css", "bootstrap-icons/bootstrap-
 copy("bootstrap-icons/font/fonts/bootstrap-icons.woff", "bootstrap-icons/fonts/bootstrap-icons.woff");
 copy("bootstrap-icons/font/fonts/bootstrap-icons.woff2", "bootstrap-icons/fonts/bootstrap-icons.woff2");
 copy("frappe-charts/dist/frappe-charts.min.umd.js", "frappe/frappe-charts.min.iife.js");
-copy("slim-select/dist/slimselect.js", "slimselect/slimselect.js");
-copy("slim-select/dist/slimselect.css", "slimselect/slimselect.css");
+copy("tom-select/dist/js/tom-select.complete.min.js", "tom-select/tom-select.complete.min.js");
+copy("tom-select/dist/css/tom-select.bootstrap5.min.css", "tom-select/tom-select.bootstrap5.min.css");
 copy("bootstrap/dist/js/bootstrap.bundle.min.js", "js/bootstrap.bundle.min.js");
 copy("bootstrap/dist/js/bootstrap.bundle.min.js.map", "js/bootstrap.bundle.min.js.map");
 copy("bootstrap/dist/css/bootstrap.min.css", "styles/bootstrap/default.min.css");

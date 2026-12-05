@@ -6,8 +6,7 @@
 
 @section("other_assets")
 	<link rel="stylesheet" type="text/css" href="{{ asset('assets/DataTables/datatables.min.css') }}" />
-	<link rel="stylesheet" type="text/css" href="{{ asset('assets/slimselect/slimselect.css') }}" />
-	<link rel="stylesheet" type="text/css" href="{{ asset('assets/slimselect/an.slimselect.bootstrap.hack.css') }}" />
+	<link rel="stylesheet" type="text/css" href="{{ asset('assets/tom-select/tom-select.bootstrap5.min.css') }}" />
 	<script>
 		if (!!window.performance && window.performance.navigation.type === 2) {
 			window.location.reload();
@@ -254,24 +253,22 @@
 
 @section("body_end")
 	<script type="text/javascript" src="{{ asset('assets/DataTables/datatables.min.js') }}"></script>
-	<script type="text/javascript" src="{{ asset('assets/slimselect/slimselect.js') }}"></script>
+	<script type="text/javascript" src="{{ asset('assets/tom-select/tom-select.complete.min.js') }}"></script>
 	<script>
 		document.addEventListener("DOMContentLoaded", function () {
 			var all_lops = {!! $all_lops !!};
-			var search_lop = new SlimSelect({ select: ".search-by-lops" });
-			search_lop.setData(
-				all_lops.map((i) => {
+			new TomSelect(".search-by-lops", {
+				plugins: ["remove_button"],
+				options: all_lops.map((i) => {
 					return { value: i.id, text: i.name };
 				}),
-			);
-			var searched_lops = {!! json_encode(Request::get("lop_id")) !!};
-			search_lop.setSelected(searched_lops, false);
-
-			var search_owner = new SlimSelect({
-				select: ".search-by-authors",
+				items: {!! json_encode(Request::get("lop_id")) !!} ?? [],
 			});
-			var searched_owners = {!! json_encode(Request::get("owners")) !!};
-			search_owner.setSelected(searched_owners, false);
+
+			new TomSelect(".search-by-authors", {
+				plugins: ["remove_button"],
+				items: {!! json_encode(Request::get("owners")) !!} ?? [],
+			});
 			$(".del_n").click(function () {
 				var row = $(this).parents("tr");
 				var id = row.data("id");

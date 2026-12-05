@@ -8,8 +8,7 @@
 @section("title", "New Problem")
 
 @section("other_assets")
-	<link rel="stylesheet" type="text/css" href="{{ asset('assets/slimselect/slimselect.css') }}" />
-	<link rel="stylesheet" type="text/css" href="{{ asset('assets/slimselect/an.slimselect.bootstrap.hack.css') }}" />
+	<link rel="stylesheet" type="text/css" href="{{ asset('assets/tom-select/tom-select.bootstrap5.min.css') }}" />
 
 @endsection
 
@@ -25,7 +24,7 @@
 @endsection
 
 @section("body_end")
-	<script type="text/javascript" src="{{ asset('assets/slimselect/slimselect.js') }}"></script>
+	<script type="text/javascript" src="{{ asset('assets/tom-select/tom-select.complete.min.js') }}"></script>
 	<script type="text/javascript">
 		document.querySelectorAll(".add_language").forEach((x) =>
 			x.addEventListener("click", function () {
@@ -60,19 +59,10 @@
 			@endif
 		});
 
-		var select_obj = new SlimSelect({
-			select: ".js-example-tokenizer",
-			events: {
-				addable: (params) => {
-					var term = params.trim();
-					if (term === "") return false;
-
-					return term;
-				},
-			},
-			settings: {
-				closeOnSelect: false,
-			},
+		new TomSelect(".js-example-tokenizer", {
+			plugins: ["remove_button"],
+			create: (input) => ({ value: input.trim(), text: input.trim() }),
+			createFilter: (input) => input.trim() !== "",
 		});
 	</script>
 @endsection

@@ -5,8 +5,7 @@
 @section("title", "New assignments")
 
 @section("other_assets")
-	<link rel="stylesheet" type="text/css" href="{{ asset('assets/slimselect/slimselect.css') }}" />
-	<link rel="stylesheet" type="text/css" href="{{ asset('assets/slimselect/an.slimselect.bootstrap.hack.css') }}" />
+	<link rel="stylesheet" type="text/css" href="{{ asset('assets/tom-select/tom-select.bootstrap5.min.css') }}" />
 	<style>
 		.problem-score {
 			width: 8em !important;
@@ -31,28 +30,15 @@
 
 @section("body_end")
 	<script type="text/javascript" src="{{ asset('assets/js/Sortable.min.js') }}"></script>
-	<script type="text/javascript" src="{{ asset('assets/slimselect/slimselect.js') }}"></script>
+	<script type="text/javascript" src="{{ asset('assets/tom-select/tom-select.complete.min.js') }}"></script>
 	<script
-		integrity="sha384-6sI+vUvpTNH0ndwDXTLtEWX8obq5MswotXCUJFF61hoeJw9Dydzeav7+6weIoUKQ"
+		integrity="sha384-Tc4doFBGztU1EUvwq+PrJWVoNZJ7JXHgLLImjqcky2UYBlUuJBAB3+B1101EEmA6"
 		type="text/javascript"
 		src="{{ asset('assets/js/add_assignments.js') }}"
 	></script>
 	<script>
-		new SlimSelect({
-			select: ".lop-select",
-			settings: {
-				maxValuesShown: 3,
-				closeOnSelect: false,
-			},
-		});
-		new SlimSelect({
-			select: ".languages-limit-select",
-			settings: {
-				maxValuesShown: 3,
-				closeOnSelect: false,
-				// hideSelected : true,
-			},
-		});
+		new TomSelect(".lop-select", { plugins: ["remove_button"] });
+		new TomSelect(".languages-limit-select", { plugins: ["remove_button"] });
 	</script>
 	<script type="text/javascript">
 		shj.num_of_problems = {{ count($problems) }};
