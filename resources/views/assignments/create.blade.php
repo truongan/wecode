@@ -33,7 +33,7 @@
 	<script type="text/javascript" src="{{ asset('assets/js/Sortable.min.js') }}"></script>
 	<script type="text/javascript" src="{{ asset('assets/slimselect/slimselect.js') }}"></script>
 	<script
-		integrity="sha384-1198tQu9SnKDvAFmr2/7hcGp7//N2mpCnBFJifPEuUO5UxMoohnahQKUr8yVXY2r"
+		{{-- integrity="sha384-1198tQu9SnKDvAFmr2/7hcGp7//N2mpCnBFJifPEuUO5UxMoohnahQKUr8yVXY2r" --}}
 		type="text/javascript"
 		src="{{ asset('assets/js/add_assignments.js') }}"
 	></script>
@@ -50,6 +50,7 @@
 			settings: {
 				maxValuesShown: 3,
 				closeOnSelect: false,
+				// hideSelected : true,
 			},
 		});
 	</script>

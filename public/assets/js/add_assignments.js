@@ -67,10 +67,24 @@ document.addEventListener("DOMContentLoaded", function () {
 			maxValuesShown: 1,
 			closeOnSelect: false,
 			keepOrder: true,
-			hideSelected: true,
+			// hideSelected: true,
+			// hideSelected re render the whole list, reset the search filter.
+			// use allowDeselect:false instead
 			keepSearch: true,
 		},
 	});
+
+	//Claude opus work around for hideSelected conflict with keepSearch;
+	const r = problem_select.render;
+	const origUpdate = r.updateOptionSelection.bind(r);
+	r.updateOptionSelection = function () {
+		origUpdate();
+		const term = r.content.search.input.value.trim();
+		if (term && !problem_select.events.search) {
+			r.lastSearchFilterTerm = null; // skip the "same term" no-op
+			r.filterOptionsInPlace(term, problem_select.events.searchFilter);
+		}
+	};
 
 	var a = Sortable.create(problem_list, {
 		handle: ".list_handle",
