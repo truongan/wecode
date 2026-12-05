@@ -129,8 +129,6 @@ class problem_controller extends Controller
 	{
 		foreach ($tags as $i => $tag) {
 			if (Tag::find($tag) == null) {
-				$tag = substr($tag, 1); // Remove the first character (which should be '#') from new tag
-
 				if (Tag::where("text", $tag)->first() == []) {
 					$new_tag = new Tag();
 					$new_tag->text = $tag;
