@@ -67,7 +67,7 @@ document.addEventListener("DOMContentLoaded", function () {
 			maxValuesShown: 1,
 			closeOnSelect: false,
 			keepOrder: true,
-			// hideSelected: true,
+			hideSelected: true,
 			// hideSelected re render the whole list, reset the search filter.
 			// use allowDeselect:false instead
 			keepSearch: true,

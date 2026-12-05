@@ -33,7 +33,7 @@
 	<script type="text/javascript" src="{{ asset('assets/js/Sortable.min.js') }}"></script>
 	<script type="text/javascript" src="{{ asset('assets/slimselect/slimselect.js') }}"></script>
 	<script
-		integrity="sha384-6sI+vUvpTNH0ndwDXTLtEWX8obq5MswotXCUJFF61hoeJw9Dydzeav7+6weIoUKQ"
+		integrity="sha384-CalW3JYcr/ux7qKZ1GMoMdTiEqTJ0bCFjN0xsK/p90vIdulie38xBs89fs9B4RZb"
 		type="text/javascript"
 		src="{{ asset('assets/js/add_assignments.js') }}"
 	></script>
