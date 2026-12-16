@@ -170,6 +170,8 @@ class assignment_controller extends Controller
 			$request["score_board"] = false;
 		}
 
+		$request["random_problem_order"] = ($request["random_problem_order"] ?? 0) == 1;
+
 		$extra_time = 1;
 		foreach (explode("*", $request["extra_time"]) as $t) {
 			$extra_time *= $t;
@@ -265,7 +267,12 @@ class assignment_controller extends Controller
 			"sum_score" => 0,
 		];
 
-		$data["all_problems"] = $assignment->problems;
+		$data["all_problems"] = $assignment->problems->sortBy("pivot.ordering")->values();
+		if ($assignment->random_problem_order && Auth::user()->role->name == "student") {
+			// Seeded by student and assignment so each student keeps the same order across page loads
+			$randomizer = new \Random\Randomizer(new \Random\Engine\Mt19937(crc32(Auth::user()->id . "," . $assignment->id)));
+			$data["all_problems"] = new \Illuminate\Database\Eloquent\Collection($randomizer->shuffleArray($data["all_problems"]->all()));
+		}
 
 		if ($data["all_problems"]->pluck("id")->contains($problem_id) == false) {
 			// If we can't found problem_id, view the first problem
@@ -285,7 +292,6 @@ class assignment_controller extends Controller
 		$problem["error"] = null;
 		$data["problem"] = $problem;
 		$data["language"] = $problem->languages();
-		$data["all_problems"] = $assignment->problems;
 		$data["assignment"] = $assignment;
 
 		while (1) {

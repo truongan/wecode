@@ -81,6 +81,7 @@ class Assignment extends Model
 		"user_id",
 		"language_ids",
 		"allowed_problem_description_languages",
+		"random_problem_order",
 	];
 	protected $casts = [
 		"start_time" => "datetime",

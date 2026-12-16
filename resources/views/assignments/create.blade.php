@@ -263,6 +263,21 @@
 					</div>
 					{{-- {{ form_error('scoreboard', '<div class="alert alert-danger">', '</div>') }} --}}
 
+					<div class="form-check form-switch my-2">
+						<input
+							id="form_a_random_problem_order"
+							class="form-check-input"
+							type="checkbox"
+							name="random_problem_order"
+							value="1"
+							{!! $edit ? ($assignment->random_problem_order ? "checked" : "") : "" !!}
+						/>
+						<label for="form_a_random_problem_order" class="form-check-label">Random problem order</label>
+						<small class="form-text text-muted mb-3"
+							>Check this to show problems to each student in a different random order</small
+						>
+					</div>
+
 					<label for="form_late_rule"
 						>Coefficient rule (<a target="_blank" href="https://symfony.com/doc/current/reference/formats/expression_language.html"
 							>Expression</a
